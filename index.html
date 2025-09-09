@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pixl-grid — LED Wall Composer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b0d10'/><circle cx='50' cy='50' r='28' fill='%2366d9ef'/></svg>">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>pixl-grid</h1>
+      <span class="tag">LED Wall Composer</span>
+    </div>
+    <div class="header-actions">
+      <button id="openOutput" class="btn">Apri Live Output</button>
+      <button id="outputFullscreen" class="btn ghost">Fullscreen</button>
+      <a id="repoLink" class="btn ghost" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <aside class="panel">
+      <section>
+        <h2>Base</h2>
+        <div class="row">
+          <label>Preset Canvas</label>
+          <select id="canvasPreset">
+            <option value="custom">Personalizzato</option>
+            <option value="1920x1080">Full HD (1920×1080)</option>
+            <option value="2560x1440">QHD (2560×1440)</option>
+            <option value="3840x2160">4K UHD (3840×2160)</option>
+            <option value="4096x2160">4K DCI (4096×2160)</option>
+          </select>
+        </div>
+        <div class="row two">
+          <div><label>Larghezza</label><input id="w" type="number" value="1920" min="16"></div>
+          <div><label>Altezza</label><input id="h" type="number" value="1080" min="16"></div>
+        </div>
+        <div class="row">
+          <label>Clip alla BASE (anteprima)</label><input id="clipToBase" type="checkbox">
+        </div>
+      </section>
+
+      <section>
+        <h2>Layer</h2>
+        <div class="row two">
+          <div><label>Layer</label><select id="activeLayer"></select></div>
+          <div class="checkbox-inline"><input id="layerVisible" type="checkbox" checked><span>Visibile</span></div>
+        </div>
+        <div class="row"><label>Nome</label><input id="layerName" type="text" value="Layer 1"></div>
+        <div class="grid four">
+          <div><label>Colonne</label><input id="cols" type="number" value="6" min="1"></div>
+          <div><label>Righe</label><input id="rows" type="number" value="4" min="1"></div>
+          <div><label>Tile W</label><input id="tileW" type="number" value="200" min="1"></div>
+          <div><label>Tile H</label><input id="tileH" type="number" value="200" min="1"></div>
+        </div>
+        <div class="grid two">
+          <div><label>Origin X</label><input id="ledX" type="number" value="0"></div>
+          <div><label>Origin Y</label><input id="ledY" type="number" value="0"></div>
+        </div>
+        <div class="row actions">
+          <button id="addLayer" class="btn">+ Aggiungi</button>
+          <button id="dupLayer" class="btn ghost">Duplica</button>
+          <button id="layerUp" class="btn ghost">↑</button>
+          <button id="layerDown" class="btn ghost">↓</button>
+          <button id="delLayer" class="btn danger ghost">Elimina</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Snap</h2>
+        <div class="row"><label>Snap a multipli tile</label><input id="snapOrigin" type="checkbox" checked></div>
+        <div class="row"><label>Snap ai bordi BASE</label><input id="snapBaseEdges" type="checkbox"></div>
+      </section>
+
+      <section>
+        <h2>Visual</h2>
+        <div class="row"><label>Mostra etichette</label><input id="labels" type="checkbox" checked></div>
+        <div class="grid three">
+          <div><label>Ogni N major</label><input id="majorEvery" type="number" value="1" min="0"></div>
+          <div><label>Spessore linee</label><input id="thick" type="number" value="1" min="1"></div>
+          <div><label>Spessore major</label><input id="majorThick" type="number" value="1" min="1"></div>
+        </div>
+        <div class="grid two">
+          <div><label>Colore major</label><input id="majorColor" type="color" value="#00ffaa"></div>
+          <div><label>Background</label><input id="bgColor" type="color" value="#000000"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Cursor</h2>
+        <div class="row"><label>Attivo</label><input id="cursor" type="checkbox" checked></div>
+        <div class="grid three">
+          <div><label>Direzione</label>
+            <select id="cursorDir">
+              <option value="x">orizzontale</option>
+              <option value="y">verticale</option>
+              <option value="xy" selected>orizzontale + verticale</option>
+            </select>
+          </div>
+          <div><label>Velocità (px/s)</label><input id="speed" type="number" value="160"></div>
+          <div><label>Spessore</label><input id="cursorThick" type="number" value="2"></div>
+        </div>
+        <div class="row"><label>Colore</label><input id="cursorColor" type="color" value="#ffffff"></div>
+      </section>
+
+      <section>
+        <h2>Export</h2>
+        <div class="row actions">
+          <button id="exportJSON" class="btn">Export Resolume JSON</button>
+          <button id="exportCSV" class="btn ghost">Export CSV</button>
+          <button id="exportPNG" class="btn ghost">Export PNG</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Live Output</h2>
+        <div class="row"><label>Schermo</label>
+          <select id="outputDisplay"><option value="auto">Seleziona automaticamente</option></select>
+        </div>
+        <div class="row inline">
+          <label class="inline"><input id="autoFullscreen" type="checkbox" checked> Auto Fullscreen</label>
+          <label class="inline"><input id="borderless" type="checkbox" checked> Borderless</label>
+          <label class="inline"><input id="alwaysOnTop" type="checkbox"> Always on Top*</label>
+        </div>
+        <small class="muted">* Non supportato nei browser classici. Usa Electron/PWA per supporto nativo.</small>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <canvas id="canvas"></canvas>
+      <div class="overlay">
+        <div class="hint">Pan: tasto destro • Zoom: Ctrl/Cmd + Scroll • Drag origine: sinistro • Live: Apri → Schermo → Fullscreen</div>
+        <div class="hint" id="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>© pixl-grid – MIT License</span>
+    <span>Made for fast mapping & Resolume export</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

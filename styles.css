@@ -1,0 +1,59 @@
+/* --- Global theme --- */
+:root{
+  --bg:#0b0d10; --surf:#12161b; --edge:#1f2833;
+  --text:#e8eef5; --muted:#9fb3c7; --accent:#66d9ef;
+  --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial}
+
+/* --- Layout --- */
+.app-header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--surf);border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 8px rgba(102,217,239,.8)}
+.brand h1{margin:0;font-size:16px;letter-spacing:.4px}
+.tag{font-size:12px;color:var(--muted)}
+.header-actions{display:flex;gap:8px;align-items:center}
+
+.app-main{display:grid;grid-template-columns:380px 1fr;gap:16px;min-height:calc(100vh - 96px)}
+@media (max-width:1024px){.app-main{grid-template-columns:1fr}}
+
+.panel{background:var(--surf);border-right:1px solid var(--edge);padding:12px;overflow:auto}
+.panel section{border-top:1px solid var(--edge);padding-top:8px;margin-top:8px}
+.panel section:first-child{border-top:0;margin-top:0;padding-top:0}
+.panel h2{font-size:13px;margin:8px 0 6px;color:#cfe6ff;text-transform:uppercase;letter-spacing:.08em}
+
+.stage{position:relative;height:calc(100vh - 96px);min-height:540px;background:#000;border-left:1px solid var(--edge)}
+#canvas{width:100%;height:100%;display:block;background:#000}
+.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:space-between}
+.hint{margin:10px;padding:4px 8px;border:1px solid rgba(255,255,255,.08);border-radius:6px;background:rgba(0,0,0,.45);color:var(--muted);font-size:12px}
+
+.app-footer{display:flex;justify-content:space-between;gap:10px;padding:8px 16px;border-top:1px solid var(--edge);background:var(--surf);color:var(--muted);font-size:12px}
+
+/* --- Form controls --- */
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row.two > div{flex:1}
+.grid{display:grid;gap:10px}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+
+label{font-size:12px;color:#a9b9c8}
+input,select{width:100%;padding:8px 10px;border:1px solid #223040;background:#0f141a;color:#eaf2fb;border-radius:10px;outline:none}
+input[type="checkbox"]{width:auto}
+.checkbox-inline{display:flex;align-items:center;gap:8px}
+
+.btn{padding:8px 12px;border-radius:10px;border:1px solid #274358;background:#183142;color:#d9f0ff;cursor:pointer}
+.btn.ghost{background:#0f151c;color:#cfe1f2;border-color:#223245}
+.btn.danger{border-color:rgba(239,68,68,.4)}
+.btn:hover{filter:brightness(1.05)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+
+/* --- Focus --- */
+button:focus,select:focus,input:focus{box-shadow:0 0 0 2px rgba(102,217,239,.2)}
+
+/* --- Helper --- */
+.muted{color:var(--muted)}
+.inline{display:flex;align-items:center;gap:8px}
